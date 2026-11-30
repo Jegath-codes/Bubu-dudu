@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Always With You ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #100c2c, #35205b, #101b40);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.container {
+  padding: 25px 15px;
+}
+
+h1 {
+  color: #ffb6d9;
+}
+
+.card {
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 22px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 20px;
+  box-shadow: 0 0 20px #9b70ff55;
+}
+
+input, button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  margin: 8px;
+}
+
+button {
+  background: #e58ac4;
+  color: white;
+  font-weight: bold;
+}
+
+input {
+  width: 85%;
+}
+
+#main {
+  display: none;
+}
+
+img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px #ffb6d9;
+}
+
+.message {
+  line-height: 1.8;
+  color: #ffe4f2;
+}
+
+.heart {
+  color: #ff9acb;
+  font-size: 30px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>I'm Always With You ❤️</h1>
+
+<div id="login" class="card">
+  <h2>Welcome ❤️</h2>
+  <p>Enter your secret password</p>
+
+  <input type="password" id="pass"
+  placeholder="Enter Password">
+
+  <br>
+
+  <button onclick="unlock()">Open My Surprise ❤️</button>
+
+  <p id="error"></p>
+</div>
+
+<div id="main">
+
+<div class="card">
+  <h2>Always With You ❤️</h2>
+
+  <img src="assets/jegath-photo.jpg"
+  alt="My Photo">
+
+  <p class="heart">♥ ♥ ♥</p>
+
+  <h2>You Are Special ❤️</h2>
+
+  <p class="message">
+    Please take care of yourself.<br>
+    Don't forget to eat on time.<br>
+    Drink enough water.<br>
+    Take proper rest.<br><br>
+
+    Your health is important.<br>
+    I hope you feel better soon. ❤️
+  </p>
+</div>
+
+<div class="card">
+  <h2>🎵 Your Favourite Music</h2>
+
+  <audio controls loop style="width:100%">
+    <source src="assets/pookal-pookum.mp3"
+    type="audio/mpeg">
+  </audio>
+
+  <p>Listen and relax ❤️</p>
+</div>
+
+<div class="card">
+  <h2>Little Reminders 🌸</h2>
+  <p>💧 Drink water</p>
+  <p>🍽️ Don't skip your meals</p>
+  <p>😴 Get enough rest</p>
+  <p>❤️ Take care of yourself</p>
+</div>
+
+</div>
+</div>
+
+<script>
+function unlock() {
+  const password = "dudulovebubu";
+
+  if (document.getElementById("pass").value === password) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  } else {
+    document.getElementById("error").innerText =
+      "Wrong password. Try again ❤️";
+  }
+}
+</script>
+
+</body>
+  </html>
