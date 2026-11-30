@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I'm Always With You ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #080b25,
+        #25104c,
+        #102b52,
+        #080b25
+    );
+    background-size: 300% 300%;
+    animation: gradient 12s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    padding: 25px 15px;
+    max-width: 600px;
+    margin: auto;
+}
+
+h1 {
+    color: #ffc4e3;
+    text-shadow: 0 0 15px #d76cff;
+}
+
+.card {
+    margin: 25px auto;
+    padding: 25px 18px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 25px;
+    box-shadow: 0 0 25px #a45cff35;
+    backdrop-filter: blur(12px);
+}
+
+input {
+    padding: 14px;
+    width: 90%;
+    border-radius: 12px;
+    border: 1px solid #d99cff;
+    background: #171333;
+    color: white;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg,#b65cff,#f18bc8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.photo {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 22px;
+    border: 3px solid #e8a6ff;
+    box-shadow: 0 0 25px #c17aff;
+}
+
+.message {
+    line-height: 1.9;
+    color: #ffe4f5;
+    font-size: 16px;
+}
+
+.heart {
+    color: #ff9bd5;
+    font-size: 28px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px pink; }
+    to { text-shadow: 0 0 20px #ff69b4; }
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#main {
+    display: none;
+}
+
+.footer {
+    color: #d9c4ff;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>I'm Always With You ❤️</h1>
+
+<!-- PASSWORD PAGE -->
+
+<div id="login" class="card">
+
+    <h2>Welcome ❤️</h2>
+
+    <p>A Little Surprise Is Waiting For You</p>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter Your Password"
+    >
+
+    <br>
+
+    <button onclick="unlock()">
+        Open My Surprise ❤️
+    </button>
+
+    <p id="error"></p>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="main">
+
+    <div class="card">
+
+        <h2>Always With You ❤️</h2>
+
+        <img
+            src="jegath-photo.jpg"
+            class="photo"
+            alt="My Photo"
+        >
+
+        <p class="heart">♥ ♥ ♥</p>
+
+        <h2>You Are Special</h2>
+
+        <p class="message">
+            No matter how difficult the day is,
+            remember to take care of yourself. ❤️
+            <br><br>
+
+            Eat your food on time.
+            <br>
+
+            Drink enough water.
+            <br>
+
+            Take proper rest.
+            <br><br>
+
+            Your health is important.
+            <br>
+
+            Hope you feel better soon. ❤️
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🎵 Your Favourite Music</h2>
+
+        <p>Listen and relax ❤️</p>
+
+        <audio controls loop>
+            <source
+                src="Pookal%20Pookum.mp3"
+                type="audio/mpeg"
+            >
+            Your browser does not support audio.
+        </audio>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🌸 Little Reminders</h2>
+
+        <p>💧 Remember to drink water</p>
+        <p>🍽️ Don't skip your meals</p>
+        <p>😴 Get enough rest</p>
+        <p>❤️ Take care of yourself</p>
+
+    </div>
+
+    <div class="footer">
+        Made with care ❤️
+        <br>
+        I'm Always With You
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+function unlock() {
+
+    const correctPassword = "dudulovebubu";
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    if (enteredPassword === correctPassword) {
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("main").style.display = "block";
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Incorrect Password ❤️";
+
+    }
+}
+
+</script>
+
+</body>
+  </html>
