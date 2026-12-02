@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bubu 💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#090016;
+    color:white;
+    font-family:'Georgia',serif;
+    overflow-x:hidden;
+}
+
+/* PASSWORD SCREEN */
+
+#lockScreen{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:linear-gradient(135deg,#090016,#24104c,#090016);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.lock-box{
+    width:100%;
+    max-width:380px;
+    padding:35px 25px;
+    border:1px solid #a56aff;
+    border-radius:25px;
+    background:rgba(255,255,255,.06);
+    box-shadow:0 0 35px #7139b8;
+}
+
+.lock-box h1{
+    color:#d9b7ff;
+    margin-bottom:15px;
+}
+
+.lock-box p{
+    color:#ddd;
+    margin-bottom:20px;
+}
+
+.lock-box input{
+    width:100%;
+    padding:14px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+button{
+    border:none;
+    padding:13px 25px;
+    border-radius:30px;
+    background:linear-gradient(90deg,#7738bd,#bd75ff);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+
+#error{
+    color:#ff9cae;
+    margin-top:12px;
+}
+
+/* MAIN WEBSITE */
+
+#website{
+    display:none;
+}
+
+/* FIRST FULL SCREEN BACKGROUND */
+
+.hero{
+    height:100vh;
+    height:100svh;
+    width:100%;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+    linear-gradient(rgba(8,0,25,.38),rgba(8,0,25,.65)),
+    url("./1000067002.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.hero-content{
+    padding:25px;
+    animation:fadeIn 2s ease;
+}
+
+.hero h1{
+    font-size:clamp(38px,9vw,75px);
+    color:#e4c6ff;
+    text-shadow:0 0 25px #b76aff;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:17px;
+    letter-spacing:2px;
+    color:#fff;
+}
+
+.scroll{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#e6caff;
+    animation:updown 1.5s infinite;
+    font-size:14px;
+}
+
+/* SECTION */
+
+section{
+    padding:85px 20px;
+    text-align:center;
+}
+
+.section-title{
+    font-size:clamp(27px,6vw,42px);
+    color:#d9b4ff;
+    margin-bottom:20px;
+    text-shadow:0 0 15px #8f45d4;
+}
+
+.section-text{
+    color:#d7c6e8;
+    line-height:1.8;
+    max-width:700px;
+    margin:0 auto 35px;
+}
+
+/* PHOTO LAYOUT */
+
+.photo-section{
+    padding:0;
+}
+
+.photo-item{
+    position:relative;
+    min-height:85vh;
+    min-height:85svh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    overflow:hidden;
+    padding:35px 20px;
+}
+
+.photo-item::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to bottom,
+        rgba(9,0,22,.15),
+        rgba(9,0,22,.65)
+    );
+    z-index:1;
+}
+
+.photo-item img{
+    width:100%;
+    max-width:850px;
+    max-height:70vh;
+    object-fit:contain;
+    position:relative;
+    z-index:2;
+    filter:drop-shadow(0 0 25px rgba(181,112,255,.4));
+    animation:float 5s ease-in-out infinite;
+}
+
+.photo-caption{
+    position:relative;
+    z-index:3;
+    margin-top:25px;
+    font-size:20px;
+    color:#ead5ff;
+    text-shadow:0 0 15px #a34cff;
+    padding:10px;
+}
+
+.photo-two{
+    background:linear-gradient(180deg,#100020,#21103e,#090016);
+}
+
+.photo-three{
+    background:linear-gradient(180deg,#090016,#24103c,#090016);
+}
+
+/* SONG */
+
+.song-section{
+    background:linear-gradient(135deg,#100020,#291044,#100020);
+}
+
+.song-card{
+    max-width:500px;
+    margin:30px auto 0;
+    padding:30px 20px;
+    border-radius:25px;
+    border:1px solid rgba(199,146,255,.5);
+    background:rgba(255,255,255,.06);
+    box-shadow:0 0 30px rgba(148,70,220,.2);
+}
+
+.music-icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.song-card h3{
+    color:#e2c4ff;
+    margin-bottom:20px;
+}
+
+audio{
+    width:100%;
+}
+
+/* MESSAGE */
+
+.message-section{
+    background:linear-gradient(180deg,#100020,#090016);
+}
+
+.message-box{
+    max-width:600px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(192,137,255,.4);
+}
+
+.message-box input,
+.message-box textarea{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border-radius:12px;
+    border:1px solid #8150a9;
+    outline:none;
+    background:#160b29;
+    color:white;
+    font-size:15px;
+}
+
+.message-box textarea{
+    height:120px;
+    resize:vertical;
+}
+
+.contact-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:15px;
+}
+
+.contact-buttons button{
+    min-width:110px;
+}
+
+footer{
+    text-align:center;
+    padding:30px 15px;
+    color:#bda3d9;
+    background:#080012;
+}
+
+/* RAIN */
+
+.rain{
+    position:fixed;
+    top:-20px;
+    width:2px;
+    height:18px;
+    background:rgba(190,160,255,.45);
+    animation:rainfall linear infinite;
+    pointer-events:none;
+    z-index:100;
+}
+
+/* ANIMATIONS */
+
+@keyframes rainfall{
+    to{transform:translateY(110vh);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes updown{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,-12px);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+@media(max-width:600px){
+    section{
+        padding:65px 15px;
+    }
+
+    .photo-item{
+        min-height:75vh;
+        min-height:75svh;
+    }
+
+    .photo-item img{
+        max-height:60vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+
+<div id="lockScreen">
+    <div class="lock-box">
+        <h1>Welcome My Bubu 💜</h1>
+        <p>A little world made with love...</p>
+
+        <input
+        type="password"
+        id="password"
+        placeholder="Enter Password">
+
+        <button onclick="unlock()">Open My World 💜</button>
+
+        <p id="error"></p>
+    </div>
+</div>
+
+<!-- WEBSITE -->
+
+<div id="website">
+
+    <!-- FIRST FULL SCREEN PHOTO -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+            <h1>My Bubu 💜</h1>
+            <p>A beautiful little world made for you</p>
+        </div>
+
+        <div class="scroll">
+            ↓ Scroll Down ↓
+        </div>
+
+    </div>
+
+    <!-- PHOTOS -->
+
+    <section class="photo-section">
+
+        <div class="photo-item photo-two">
+
+            <img
+            src="./1000067011.jpg"
+            alt="Our Memory">
+
+            <div class="photo-caption">
+                Sila ninaivugal endrum azhiyathu 💜
+            </div>
+
+        </div>
+
+        <div class="photo-item photo-three">
+
+            <img
+            src="./1000067001.png"
+            alt="Beautiful Memory">
+
+            <div class="photo-caption">
+                Un ninaivugal en manadhil endrum irukkum ✨
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SONG -->
+
+    <section class="song-section">
+
+        <h2 class="section-title">A Song For You 🎵</h2>
+
+        <p class="section-text">
+            Some feelings are better expressed through music.
+        </p>
+
+        <div class="song-card">
+
+            <div class="music-icon">🎧</div>
+
+            <h3>Chellame Magale 💜</h3>
+
+            <audio controls preload="metadata">
+
+                <source
+                src="./Chellame%20Magale%20(Mohan%20Kannan%20Version).mp3"
+                type="audio/mpeg">
+
+                Your browser does not support audio.
+
+            </audio>
+
+        </div>
+
+    </section>
+
+    <!-- MESSAGE -->
+
+    <section class="message-section">
+
+        <h2 class="section-title">A Little Message 💌</h2>
+
+        <p class="section-text">
+            Write your feelings here.
+            Choose how you want to send your message.
+        </p>
+
+        <div class="message-box">
+
+            <input
+            type="text"
+            id="sender"
+            placeholder="Your name">
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Email address (for email)">
+
+            <input
+            type="tel"
+            id="phone"
+            placeholder="WhatsApp / SMS number with country code">
+
+            <textarea
+            id="message"
+            placeholder="Write your message here..."></textarea>
+
+            <div class="contact-buttons">
+
+                <button onclick="sendWhatsApp()">
+                    WhatsApp
+                </button>
+
+                <button onclick="sendSMS()">
+                    SMS
+                </button>
+
+                <button onclick="sendEmail()">
+                    Email
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Made with 💜 | My Bubu
+    </footer>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+function unlock(){
+
+    let pass=document.getElementById("password").value;
+
+    if(pass==="dudulovebubu"){
+
+        document.getElementById("lockScreen").style.display="none";
+
+        document.getElementById("website").style.display="block";
+
+    }else{
+
+        document.getElementById("error").innerText=
+        "Wrong password! Try again 💜";
+
+    }
+
+}
+
+/* GET MESSAGE */
+
+function getMessage(){
+
+    let name=document.getElementById("sender").value.trim();
+
+    let msg=document.getElementById("message").value.trim();
+
+    if(!msg){
+
+        alert("Please write a message first!");
+
+        return null;
+
+    }
+
+    return "From: "+name+"\n\n"+msg;
+
+}
+
+/* WHATSAPP */
+
+function sendWhatsApp(){
+
+    let text=getMessage();
+
+    if(!text)return;
+
+    let phone=document.getElementById("phone").value.replace(/\D/g,"");
+
+    if(!phone){
+
+        alert("Please enter WhatsApp number with country code!");
+
+        return;
+
+    }
+
+    window.open(
+        "https://wa.me/"+phone+"?text="+encodeURIComponent(text),
+        "_blank"
+    );
+
+}
+
+/* SMS */
+
+function sendSMS(){
+
+    let text=getMessage();
+
+    if(!text)return;
+
+    let phone=document.getElementById("phone").value.trim();
+
+    if(!phone){
+
+        alert("Please enter mobile number!");
+
+        return;
+
+    }
+
+    window.location.href=
+    "sms:"+phone+"?body="+encodeURIComponent(text);
+
+}
+
+/* EMAIL */
+
+function sendEmail(){
+
+    let text=getMessage();
+
+    if(!text)return;
+
+    let email=document.getElementById("email").value.trim();
+
+    if(!email){
+
+        alert("Please enter email address!");
+
+        return;
+
+    }
+
+    window.location.href=
+    "mailto:"+email+
+    "?subject="+encodeURIComponent("A Little Message 💜")+
+    "&body="+encodeURIComponent(text);
+
+}
+
+/* RAIN EFFECT */
+
+for(let i=0;i<45;i++){
+
+    let drop=document.createElement("div");
+
+    drop.className="rain";
+
+    drop.style.left=Math.random()*100+"%";
+
+    drop.style.animationDuration=(0.7+Math.random()*1.5)+"s";
+
+    drop.style.animationDelay=Math.random()*3+"s";
+
+    document.body.appendChild(drop);
+
+}
+
+</script>
+
+</body>
+  </html>
