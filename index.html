@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bubu 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#090016;color:white;font-family:'Noto Serif Tamil','Georgia',serif;overflow-x:hidden;}
+
+/* PASSWORD SCREEN */
+#lockScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#090016,#24104c,#090016);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;}
+.lock-box{width:100%;max-width:380px;padding:35px 25px;border:1px solid #a56aff;border-radius:25px;background:rgba(255,255,255,.06);box-shadow:0 0 35px #7139b8;}
+.lock-box h1{color:#d9b7ff;margin-bottom:15px;}
+.lock-box p{color:#ddd;margin-bottom:20px;}
+.lock-box input{width:100%;padding:14px;border-radius:30px;border:none;outline:none;text-align:center;margin-bottom:15px;}
+button{border:none;padding:13px 25px;border-radius:30px;background:linear-gradient(90deg,#7738bd,#bd75ff);color:white;font-size:15px;cursor:pointer;}
+#error{color:#ff9cae;margin-top:12px;}
+
+#website{display:none;}
+
+/* HERO: 2 BACKGROUND PHOTOS CROSS-FADING */
+.hero{height:100vh;height:100svh;width:100%;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+#siteBg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#090016;}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;}
+/* photo 2 stays at the back, photo 1 fades in and out on top */
+.hero-bg{opacity:0;animation:bgfade 24s ease-in-out infinite;}
+.hero-bg.bg1{background-image:url("./1000067002.png");animation-delay:0s;}
+.hero-bg.bg2{background-image:url("./1000067001.png");animation-delay:8s;}
+.hero-bg.bg3{background-image:url("./1000067015.jpg");animation-delay:16s;}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(rgba(8,0,25,.42),rgba(8,0,25,.8));z-index:1;}
+
+@keyframes bgfade{
+    0%{opacity:0;transform:scale(1.04);}
+    8%{opacity:1;}
+    33.3%{opacity:1;}
+    41.6%{opacity:0;}
+    100%{opacity:0;transform:scale(1.14);}
+}
+
+.hero-content{position:relative;z-index:3;padding:25px;animation:fadeIn 2s ease;max-width:760px;}
+.hero h1{font-size:clamp(38px,9vw,75px);color:#e4c6ff;text-shadow:0 0 25px #b76aff;margin-bottom:15px;}
+.hero p.sub{font-size:16px;letter-spacing:2px;color:#fff;margin-bottom:35px;}
+
+/* QUOTES */
+.quote-wrap{min-height:110px;display:flex;align-items:center;justify-content:center;}
+.quote{
+    font-size:clamp(19px,4.6vw,28px);
+    font-style:normal;
+    line-height:1.8;
+    color:#fbeaff;
+    text-shadow:0 0 12px #c78aff,0 0 28px #8f45d4;
+    opacity:0;
+}
+.quote.show{animation:quoteIn 6s ease forwards;}
+@keyframes quoteIn{
+    0%{opacity:0;filter:blur(10px);transform:translateY(18px) scale(.96);}
+    18%{opacity:1;filter:blur(0);transform:translateY(0) scale(1);}
+    82%{opacity:1;filter:blur(0);transform:translateY(0) scale(1);}
+    100%{opacity:0;filter:blur(8px);transform:translateY(-14px) scale(1.02);}
+}
+
+.hint{margin-top:22px;font-size:13px;color:#e6caff;opacity:.8;animation:pulse 2.4s infinite;}
+@keyframes pulse{0%,100%{opacity:.4;}50%{opacity:.95;}}
+
+.scroll{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#e6caff;animation:updown 1.5s infinite;font-size:14px;z-index:3;}
+
+/* SECTION */
+section{padding:85px 20px;text-align:center;}
+.section-title{font-size:clamp(27px,6vw,42px);color:#d9b4ff;margin-bottom:20px;text-shadow:0 0 15px #8f45d4;}
+.section-text{color:#d7c6e8;line-height:1.8;max-width:700px;margin:0 auto 35px;}
+
+/* PHOTO LAYOUT */
+.photo-section{padding:0;}
+.photo-item{position:relative;min-height:85vh;min-height:85svh;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;padding:35px 20px;}
+.photo-item::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(9,0,22,.15),rgba(9,0,22,.65));z-index:1;}
+.photo-item img{width:100%;max-width:850px;max-height:70vh;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 0 25px rgba(181,112,255,.4));animation:float 5s ease-in-out infinite;}
+.photo-caption{position:relative;z-index:3;margin-top:25px;font-size:20px;color:#ead5ff;text-shadow:0 0 15px #a34cff;padding:10px;}
+.photo-two{background:linear-gradient(180deg,#100020,#21103e,#090016);}
+.photo-three{background:linear-gradient(180deg,#090016,#24103c,#090016);}
+
+/* QUOTE LIST */
+.quotes-section{padding:70px 20px 40px;background:rgba(9,0,22,.35);}
+.qline{max-width:640px;margin:0 auto;padding:34px 10px;font-size:clamp(18px,4.4vw,24px);line-height:1.8;color:#f3dcff;text-shadow:0 0 14px #b76aff;opacity:0;filter:blur(8px);transform:translateY(26px);transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s ease;}
+.qline.in{opacity:1;filter:blur(0);transform:translateY(0);}
+.qline::after{content:"💜";display:block;font-size:14px;margin-top:14px;opacity:.6;}
+
+/* SONG */
+.song-section{background:rgba(16,0,32,.5);}
+.song-card{max-width:500px;margin:30px auto 0;padding:30px 20px;border-radius:25px;border:1px solid rgba(199,146,255,.5);background:rgba(255,255,255,.06);box-shadow:0 0 30px rgba(148,70,220,.2);}
+.music-icon{font-size:55px;margin-bottom:15px;}
+.song-card h3{color:#e2c4ff;margin-bottom:20px;}
+audio{width:100%;}
+
+/* MESSAGE */
+.message-section{background:rgba(9,0,22,.5);}
+.message-box{max-width:600px;margin:30px auto;padding:25px;border-radius:25px;background:rgba(255,255,255,.05);border:1px solid rgba(192,137,255,.4);}
+.message-box input,.message-box textarea{width:100%;padding:14px;margin:10px 0;border-radius:12px;border:1px solid #8150a9;outline:none;background:#160b29;color:white;font-size:15px;}
+.message-box textarea{height:120px;resize:vertical;}
+.contact-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:15px;}
+.contact-buttons button{min-width:110px;}
+footer{text-align:center;padding:30px 15px;color:#bda3d9;background:rgba(8,0,18,.85);}
+
+/* RAIN */
+.rain{position:fixed;top:-20px;width:2px;height:18px;background:rgba(190,160,255,.45);animation:rainfall linear infinite;pointer-events:none;z-index:100;}
+
+/* KISS / TOUCH EFFECT */
+.kiss{position:fixed;pointer-events:none;z-index:10000;user-select:none;animation:kissFly 1.6s ease-out forwards;}
+.ripple{position:fixed;pointer-events:none;z-index:9999;width:20px;height:20px;border-radius:50%;border:2px solid rgba(220,170,255,.9);box-shadow:0 0 18px #c78aff;transform:translate(-50%,-50%);animation:ripple 1s ease-out forwards;}
+@keyframes kissFly{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0deg);}
+    15%{opacity:1;transform:translate(-50%,-70%) scale(1.3) rotate(-8deg);}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - var(--dy))) scale(.9) rotate(var(--rot));}
+}
+@keyframes ripple{to{width:130px;height:130px;opacity:0;}}
+
+/* FLOATING HEARTS (HERO) */
+.heart-float{position:absolute;bottom:-30px;z-index:2;pointer-events:none;opacity:0;animation:heartUp linear infinite;}
+@keyframes heartUp{
+    0%{opacity:0;transform:translateY(0) scale(.6);}
+    15%{opacity:.85;}
+    100%{opacity:0;transform:translateY(-110vh) translateX(var(--sway)) scale(1.1);}
+}
+
+/* ANIMATIONS */
+@keyframes rainfall{to{transform:translateY(110vh);}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes updown{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,-12px);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+@media(max-width:600px){
+    section{padding:65px 15px;}
+    .photo-item{min-height:75vh;min-height:75svh;}
+    .photo-item img{max-height:60vh;}
+}
+@media(prefers-reduced-motion:reduce){
+    .hero-bg{animation:none;opacity:0;}.hero-bg.bg1{opacity:1;}
+    .heart-float,.rain{display:none;}
+}
+
+/* RUNNER GAME */
+#game{position:fixed;inset:0;z-index:20000;background:#090016;touch-action:none;user-select:none;-webkit-user-select:none;}
+#game canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+#gHud{position:absolute;top:0;left:0;right:0;padding:14px 16px;display:flex;align-items:center;gap:14px;z-index:2;pointer-events:none;}
+.gbar{flex:1;height:10px;border-radius:10px;background:rgba(255,255,255,.15);overflow:hidden;}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7738bd,#ff9cd8);}
+#gScore{font-size:18px;color:#f3dcff;text-shadow:0 0 10px #b76aff;min-width:64px;text-align:right;}
+#gSkip{position:absolute;bottom:18px;right:16px;z-index:3;padding:8px 16px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);}
+.gpanel{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:rgba(9,0,22,.78);}
+.gpanel h2{font-size:clamp(26px,7vw,40px);color:#e4c6ff;text-shadow:0 0 20px #b76aff;margin-bottom:16px;}
+.gpanel p{color:#e8d6ff;line-height:1.9;margin-bottom:26px;max-width:420px;}
+</style>
+</head>
+
+<body>
+
+<!-- GAME -->
+<div id="game">
+    <canvas></canvas>
+    <div id="gHud"><div class="gbar"><i id="gFill"></i></div><div id="gScore">💜 0</div></div>
+    <button id="gSkip">தவிர் ⏭</button>
+    <div id="gStart" class="gpanel">
+        <h2>காரில் Bubu-வை நோக்கி போ 🚗💜</h2>
+        <p>திரையின் இடது / வலது பக்கம் தொடு அல்லது ஸ்வைப் செய்.<br>💜 சேர்த்துக்கொள், மற்ற கார்களைத் தவிர்.<br>30 நொடி ஓட்டினால் போதும்!</p>
+        <button id="gGo">ஆரம்பி ▶</button>
+    </div>
+    <div id="gEnd" class="gpanel" style="display:none">
+        <h2>வெற்றி! 🎉</h2>
+        <p id="gEndTxt"></p>
+    </div>
+</div>
+
+<!-- PASSWORD -->
+<div id="lockScreen" style="display:none">
+    <div class="lock-box">
+        <h1>Welcome My Bubu 💜</h1>
+        <p>A little world made with love...</p>
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="unlock()">Open My World 💜</button>
+        <p id="error"></p>
+    </div>
+</div>
+
+<!-- WEBSITE -->
+<div id="website">
+
+    <!-- BACKGROUND (3 photos fading, whole site) -->
+    <div id="siteBg">
+        <div class="hero-bg bg1"></div>
+        <div class="hero-bg bg2"></div>
+        <div class="hero-bg bg3"></div>
+        <div class="hero-shade"></div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero" id="hero">
+        
+        <div class="hero-content">
+            <h1>My Bubu 💜</h1>
+            <p class="sub">உனக்காக உருவாக்கிய ஒரு அழகிய சிறு உலகம்</p>
+
+            <div class="quote-wrap">
+                <div class="quote" id="quote"></div>
+            </div>
+
+            <p class="hint">திரையைத் தொடு, முத்தம் வரும் 💋</p>
+        </div>
+
+        <div class="scroll">↓ கீழே செல் ↓</div>
+    </div>
+
+    <!-- QUOTES -->
+    <section class="quotes-section">
+        <h2 class="section-title">En Bubu-kku Sila Vaarthaigal 💜</h2>
+        <div id="quoteList"></div>
+    </section>
+
+    <!-- SONG -->
+    <section class="song-section">
+        <h2 class="section-title">A Song For You 🎵</h2>
+        <p class="section-text">Some feelings are better expressed through music.</p>
+
+        <div class="song-card">
+            <div class="music-icon">🎧</div>
+            <h3>Chellame Magale 💜</h3>
+            <audio controls preload="metadata">
+                <source src="./Chellame%20Magale%20(Mohan%20Kannan%20Version).mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+    </section>
+
+    <!-- MESSAGE -->
+    <section class="message-section">
+        <h2 class="section-title">A Little Message 💌</h2>
+        <p class="section-text">Write your feelings here. Choose how you want to send your message.</p>
+
+        <div class="message-box">
+            <input type="text" id="sender" placeholder="Your name">
+            <input type="email" id="email" placeholder="Email address (for email)">
+            <input type="tel" id="phone" placeholder="WhatsApp / SMS number with country code">
+            <textarea id="message" placeholder="Write your message here..."></textarea>
+
+            <div class="contact-buttons">
+                <button onclick="sendWhatsApp()">WhatsApp</button>
+                <button onclick="sendSMS()">SMS</button>
+                <button onclick="sendEmail()">Email</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>Made with 💜 | My Bubu</footer>
+</div>
+
+<script>
+/* RUNNER GAME */
+(function(){
+    const g=document.getElementById("game"),cv=g.querySelector("canvas"),ctx=cv.getContext("2d");
+    let W,H,dpr;
+    function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=g.clientWidth;H=g.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+    size();window.addEventListener("resize",size);
+
+    const TOTAL=30,PZ=0.9;
+    let state="idle",timeLeft=TOTAL,hearts=0,lane=0,px=0,objs=[],scen=[],spawnT=0,scenT=0,off=0,flash=0,slow=0,last=0,bob=0;
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    const horizon=()=>H*0.3;
+    const yAt=p=>horizon()+(H-horizon())*p;
+    const half=p=>lerp(W*0.07,W*0.46,p);
+    const xAt=(l,p)=>W/2+l*(half(p)*2/3);
+
+    function finish(){
+        g.style.display="none";
+        document.getElementById("lockScreen").style.display="flex";
+    }
+    function end(){
+        state="done";
+        document.getElementById("gEndTxt").textContent="நீ "+hearts+" இதயங்கள் சேர்த்தாய் 💜 இப்போது கடவுச்சொல்லைச் சொல்லு!";
+        document.getElementById("gEnd").style.display="flex";
+        setTimeout(finish,2200);
+    }
+    document.getElementById("gSkip").onclick=function(){state="done";finish();};
+    document.getElementById("gGo").onclick=function(){
+        document.getElementById("gStart").style.display="none";
+        state="run";last=performance.now();
+    };
+
+    function move(d){if(state!=="run")return;lane=Math.max(-1,Math.min(1,lane+d));}
+    window.addEventListener("keydown",function(e){
+        if(e.key==="ArrowLeft"||e.key==="a")move(-1);
+        if(e.key==="ArrowRight"||e.key==="d")move(1);
+    });
+    let sx=0;
+    cv.addEventListener("pointerdown",function(e){sx=e.clientX;});
+    cv.addEventListener("pointerup",function(e){
+        const dx=e.clientX-sx;
+        if(Math.abs(dx)>40)move(dx>0?1:-1);
+        else move(e.clientX<W/2?-1:1);
+    });
+
+    function spawn(){
+        const heart=Math.random()<0.6;
+        objs.push({z:0,lane:Math.floor(Math.random()*3)-1,t:heart?"💜":"car",c:["#4aa3ff","#ffb347","#58d68d","#d9d9d9"][Math.floor(Math.random()*4)]});
+    }
+    function update(dt){
+        timeLeft-=dt;
+        if(timeLeft<=0){timeLeft=0;end();return;}
+        const sp=0.5*(slow>0?0.6:1);
+        slow=Math.max(0,slow-dt);flash=Math.max(0,flash-dt*2.5);
+        off=(off+sp*dt*0.6)%1;bob+=dt*12;
+        px=lerp(px,lane,Math.min(1,dt*12));
+        spawnT-=dt;if(spawnT<=0){spawn();spawnT=0.8;}
+        scenT-=dt;if(scenT<=0){scen.push({z:0,side:Math.random()<.5?-1:1,t:["🌳","🌸","🌳","🌙"][Math.floor(Math.random()*3)]});scenT=0.35;}
+        objs.forEach(o=>{
+            o.z+=sp*dt;
+            if(!o.hit&&Math.abs(o.z-PZ)<0.04&&o.lane===lane){
+                o.hit=true;
+                if(o.t==="💜"){hearts++;document.getElementById("gScore").textContent="💜 "+hearts;}
+                else{flash=1;slow=0.7;}
+            }
+        });
+        scen.forEach(o=>o.z+=sp*dt);
+        objs=objs.filter(o=>o.z<1.1&&!o.hit);
+        scen=scen.filter(o=>o.z<1.2);
+        document.getElementById("gFill").style.width=((TOTAL-timeLeft)/TOTAL*100)+"%";
+    }
+
+    function drawCar(x,y,w,color,tilt){
+        const h=w*0.72;
+        ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+        ctx.fillStyle="#111";
+        ctx.fillRect(-w*0.5,-h*0.32,w*0.15,h*0.32);ctx.fillRect(w*0.35,-h*0.32,w*0.15,h*0.32);
+        ctx.fillStyle=color;
+        ctx.beginPath();ctx.moveTo(-w*0.46,-h*0.08);ctx.lineTo(-w*0.46,-h*0.5);ctx.lineTo(-w*0.3,-h*0.58);ctx.lineTo(-w*0.24,-h*0.98);
+        ctx.lineTo(w*0.24,-h*0.98);ctx.lineTo(w*0.3,-h*0.58);ctx.lineTo(w*0.46,-h*0.5);ctx.lineTo(w*0.46,-h*0.08);ctx.closePath();ctx.fill();
+        ctx.fillStyle="rgba(20,10,50,.85)";
+        ctx.beginPath();ctx.moveTo(-w*0.2,-h*0.6);ctx.lineTo(-w*0.16,-h*0.9);ctx.lineTo(w*0.16,-h*0.9);ctx.lineTo(w*0.2,-h*0.6);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#ff3355";ctx.shadowColor="#ff3355";ctx.shadowBlur=w*0.2;
+        ctx.fillRect(-w*0.43,-h*0.46,w*0.2,h*0.14);ctx.fillRect(w*0.23,-h*0.46,w*0.2,h*0.14);
+        ctx.shadowBlur=0;
+        ctx.fillStyle="#f5f5f5";ctx.fillRect(-w*0.1,-h*0.3,w*0.2,h*0.1);
+        ctx.restore();
+    }
+    function emoji(t,x,y,sz){ctx.font=sz+"px serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(t,x,y);}
+    function draw(){
+        const hz=horizon();
+        let gr=ctx.createLinearGradient(0,0,0,hz);
+        gr.addColorStop(0,"#090016");gr.addColorStop(1,"#5a2494");
+        ctx.fillStyle=gr;ctx.fillRect(0,0,W,hz+2);
+        emoji("🌙",W*0.8,hz*0.4,Math.min(W,H)*0.12);
+        ctx.fillStyle="#1b0a36";ctx.fillRect(0,hz,W,H-hz);
+        // road
+        ctx.beginPath();
+        ctx.moveTo(W/2-half(0),hz);ctx.lineTo(W/2+half(0),hz);ctx.lineTo(W/2+half(1),H);ctx.lineTo(W/2-half(1),H);ctx.closePath();
+        gr=ctx.createLinearGradient(0,hz,0,H);gr.addColorStop(0,"#3a1a6e");gr.addColorStop(1,"#241049");
+        ctx.fillStyle=gr;ctx.fill();
+        ctx.strokeStyle="rgba(220,170,255,.7)";ctx.lineWidth=3;
+        [-1,1].forEach(sd=>{ctx.beginPath();ctx.moveTo(W/2+sd*half(0),hz);ctx.lineTo(W/2+sd*half(1),H);ctx.stroke();});
+        ctx.strokeStyle="rgba(220,170,255,.35)";ctx.lineWidth=2;
+        [-1,1].forEach(sd=>{ctx.beginPath();ctx.moveTo(W/2+sd*half(0)/3,hz);ctx.lineTo(W/2+sd*half(1)/3,H);ctx.stroke();});
+        ctx.strokeStyle="rgba(220,170,255,.18)";
+        for(let k=0;k<9;k++){
+            const z=(k/9+off)%1,p=z*z,y=yAt(p);
+            ctx.beginPath();ctx.moveTo(W/2-half(p),y);ctx.lineTo(W/2+half(p),y);ctx.stroke();
+        }
+        const base=Math.min(W,H)*0.3;
+        const items=[];
+        scen.forEach(o=>items.push({z:o.z,f:()=>{const p=o.z*o.z;emoji(o.t,W/2+o.side*(half(p)*1.3+base*0.1*p),yAt(p),base*(0.15+0.9*p));}}));
+        objs.forEach(o=>items.push({z:o.z,f:()=>{const p=o.z*o.z,sz=base*(0.12+0.8*p);if(o.t==="💜")emoji(o.t,xAt(o.lane,p),yAt(p)-sz*0.3,sz*0.8);else drawCar(xAt(o.lane,p),yAt(p),sz*0.95,o.c,0);}}));
+        items.push({z:PZ,f:()=>{
+            const p=PZ*PZ,x=xAt(px,p),y=yAt(p),sz=base*(0.12+0.8*p);
+            ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(x,y+sz*0.35,sz*0.35,sz*0.1,0,0,7);ctx.fill();
+            drawCar(x,y-Math.abs(Math.sin(bob))*sz*0.03,sz*0.95,"#c46bff",(px-lane)*-0.18);
+        }});
+        items.sort((a,b)=>a.z-b.z).forEach(i=>i.f());
+        if(flash>0){ctx.fillStyle="rgba(255,60,90,"+(flash*0.35)+")";ctx.fillRect(0,0,W,H);}
+    }
+    function loop(now){
+        const dt=Math.min(0.05,(now-last)/1000);last=now;
+        if(state==="run")update(dt);
+        if(state!=="done"||g.style.display!=="none")draw();
+        if(g.style.display!=="none")requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+})();
+
+
+/* PASSWORD */
+function unlock(){
+    let pass=document.getElementById("password").value;
+    if(pass==="dudulovebubu"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("website").style.display="block";
+        startQuotes();
+        startHearts();
+    }else{
+        document.getElementById("error").innerText="Wrong password! Try again 💜";
+    }
+}
+
+/* QUOTES */
+const quotesTa=[
+    "நீ பேசும் ஒவ்வொரு சொல்லும் என் வாழ்வின் இசை 💜",
+    "உன்னோடு இருக்கும் ஒவ்வொரு நொடியும் என் வாழ்வின் பேரழகு ✨",
+    "நான் உன்னைக் காதலிக்கவில்லை... என் உயிரே நீயாகிவிட்டாய் 💫",
+    "உன் புன்னகையே என் ஒவ்வொரு நாளின் விடியல் 🌅",
+    "தொலைவு எவ்வளவு இருந்தாலும், என் நெஞ்சம் உன்னருகிலேயே 💜",
+    "நீ என் கனவல்ல, என் உண்மை 🦋",
+    "மழைத்துளியும் உன் நினைவும் சேர்ந்து என் நெஞ்சை நனைக்கின்றன 🌧️",
+    "உன் கை பிடித்து நடக்கும் ஒரு நொடி போதும், வாழ்நாள் முழுவதும் 🤍",
+    "என்னை முழுமையாகப் புரிந்துகொண்ட ஒரே உயிர் நீ தான் 💋",
+    "ஏழு பிறவி எடுத்தாலும் உன்னோடே வாழ வேண்டும் 💞"
+];
+const quotesTh=[
+    "Nee pesura ovvoru vaarthaiyum en vaazhkaiyoda isai 💜",
+    "Un kooda irukkura ovvoru nimidamum en life-oda azhagu ✨",
+    "Naan unna love pannala... un ulla naan vaazhren 💫",
+    "Un sirippu dhaan en ovvoru naalin sooriyan 🌅",
+    "Dhooram evvalavu irundhaalum en manasu un pakkam dhaan 💜",
+    "Mazhai thuliyum un ninaivum rendum en manasa nanaikkum 🌧️",
+    "Un kaiya pidichu nadakkura andha oru nodi pothum 🤍",
+    "Ennai full-a purinjikkura oru uyir nee mattum dhaan 💋",
+    "Ezhu piravi irundhaalum un kooda dhaan vaazhanum 💞",
+    "Sila ninaivugal endrum azhiyathu 💜",
+    "Un ninaivugal en manadhil endrum irukkum ✨",
+    "Nee illaama en naal poga maatenguthu da 🥺",
+    "Un kural ketta udane en ulagame azhagaagidum 🎶",
+    "Unna paakkura ovvoru thadavayum first time paakkura maari irukku 😍",
+    "Nee oru muththam kudutha pothum, en kobam ellam karanju poidum 💋",
+    "Ulagam muzhukka suthinaalum, en idhayam un kitta thaan thirumbum 🌍",
+    "Nee en pakkathula irundha, ella kavalaiyum maranjidum 🌙",
+    "Un kannula irukkura anbu thaan enakku pothum 👀💜",
+    "Nee enakku kidaitha varam, naan unakku kidaitha vaazhkai 🌸",
+    "Un madiyila thoongina kooda en kanavu azhagaagum 😴💜",
+    "En vaazhkai pustagathula, nee thaan en azhagana adhyayam 📖",
+    "Ellarum solluvaanga kaadhal kuruda-nu... aama, naan un mela kuruda dhaan 🙈",
+    "Un per sonna pothum en idhazhgal sirikkum 😊",
+    "Nee oru thadavayum en kaiya vittu pogaadha da, please 🤝",
+    "Kaalam maarinaalum, nee en mela vacha anbu maaraadhu 💎",
+    "Nee en sondham, naan un santhosham 💫"
+];
+/* hero rotation: Thanglish and Tamil mixed */
+const quotes=[];
+for(let i=0;i<Math.max(quotesTa.length,quotesTh.length);i++){
+    if(quotesTh[i])quotes.push(quotesTh[i]);
+    if(quotesTa[i])quotes.push(quotesTa[i]);
+}
+
+/* QUOTE LIST (scroll reveal) */
+(function(){
+    const box=document.getElementById("quoteList");
+    quotesTh.forEach(function(t){
+        let d=document.createElement("div");
+        d.className="qline";d.textContent=t;box.appendChild(d);
+    });
+    const io=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+    },{threshold:.35});
+    box.querySelectorAll(".qline").forEach(function(d){io.observe(d);});
+})();
+
+let qi=0;
+function startQuotes(){
+    const q=document.getElementById("quote");
+    function next(){
+        q.classList.remove("show");
+        void q.offsetWidth;              /* restart animation */
+        q.textContent=quotes[qi];
+        q.classList.add("show");
+        qi=(qi+1)%quotes.length;
+    }
+    next();
+    setInterval(next,6000);
+}
+
+/* FLOATING HEARTS IN HERO */
+function startHearts(){
+    const hero=document.getElementById("hero");
+    const icons=["💜","💗","✨","🤍","💫"];
+    for(let i=0;i<14;i++){
+        let h=document.createElement("div");
+        h.className="heart-float";
+        h.textContent=icons[Math.floor(Math.random()*icons.length)];
+        h.style.left=Math.random()*100+"%";
+        h.style.fontSize=(14+Math.random()*18)+"px";
+        h.style.animationDuration=(7+Math.random()*7)+"s";
+        h.style.animationDelay=(-Math.random()*10)+"s";
+        h.style.setProperty("--sway",((Math.random()-.5)*80)+"px");
+        hero.appendChild(h);
+    }
+}
+
+/* KISS / TOUCH EFFECT */
+document.addEventListener("pointerdown",function(e){
+    if(document.getElementById("website").style.display!=="block")return;
+    if(e.target.closest("input,textarea,button,audio"))return;
+
+    let r=document.createElement("div");
+    r.className="ripple";
+    r.style.left=e.clientX+"px";
+    r.style.top=e.clientY+"px";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),1000);
+
+    const set=["💋","💜","💗","💋"];
+    for(let i=0;i<5;i++){
+        let k=document.createElement("div");
+        k.className="kiss";
+        k.textContent=i===0?"💋":set[Math.floor(Math.random()*set.length)];
+        k.style.left=e.clientX+"px";
+        k.style.top=e.clientY+"px";
+        k.style.fontSize=(i===0?42:18+Math.random()*16)+"px";
+        k.style.setProperty("--dx",((Math.random()-.5)*160)+"px");
+        k.style.setProperty("--dy",(70+Math.random()*130)+"px");
+        k.style.setProperty("--rot",((Math.random()-.5)*60)+"deg");
+        k.style.animationDelay=(i*0.06)+"s";
+        document.body.appendChild(k);
+        setTimeout(()=>k.remove(),1900);
+    }
+});
+
+/* GET MESSAGE */
+function getMessage(){
+    let name=document.getElementById("sender").value.trim();
+    let msg=document.getElementById("message").value.trim();
+    if(!msg){alert("Please write a message first!");return null;}
+    return "From: "+name+"\n\n"+msg;
+}
+
+/* WHATSAPP */
+function sendWhatsApp(){
+    let text=getMessage();
+    if(!text)return;
+    let phone=document.getElementById("phone").value.replace(/\D/g,"");
+    if(!phone){alert("Please enter WhatsApp number with country code!");return;}
+    window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text),"_blank");
+}
+
+/* SMS */
+function sendSMS(){
+    let text=getMessage();
+    if(!text)return;
+    let phone=document.getElementById("phone").value.trim();
+    if(!phone){alert("Please enter mobile number!");return;}
+    window.location.href="sms:"+phone+"?body="+encodeURIComponent(text);
+}
+
+/* EMAIL */
+function sendEmail(){
+    let text=getMessage();
+    if(!text)return;
+    let email=document.getElementById("email").value.trim();
+    if(!email){alert("Please enter email address!");return;}
+    window.location.href="mailto:"+email+"?subject="+encodeURIComponent("A Little Message 💜")+"&body="+encodeURIComponent(text);
+}
+
+/* RAIN EFFECT */
+for(let i=0;i<45;i++){
+    let drop=document.createElement("div");
+    drop.className="rain";
+    drop.style.left=Math.random()*100+"%";
+    drop.style.animationDuration=(0.7+Math.random()*1.5)+"s";
+    drop.style.animationDelay=Math.random()*3+"s";
+    document.body.appendChild(drop);
+}
+
+</script>
+
+</body>
+  </html>
+              
