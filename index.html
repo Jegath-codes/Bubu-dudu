@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bubu 💜</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #080018;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* RAIN */
+
+#rain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    linear-gradient(
+        135deg,
+        rgba(8,0,30,0.78),
+        rgba(35,0,70,0.55),
+        rgba(5,0,25,0.85)
+    );
+    z-index: -1;
+}
+
+/* PASSWORD */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#080018,#260052,#090020);
+    padding: 20px;
+}
+
+.lock-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid #a855f7;
+    box-shadow: 0 0 35px #7626c7;
+    backdrop-filter: blur(15px);
+}
+
+.lock-box h1 {
+    color: #e5c5ff;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.lock-box p {
+    color: #d9c3ff;
+    margin-bottom: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 12px;
+    outline: none;
+    border: 1px solid #a855f7;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #c9b5e8;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    padding: 12px 22px;
+    margin: 7px;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(120deg,#6d28d9,#c084fc);
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(168,85,247,0.4);
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+/* MAIN WEBSITE */
+
+#website {
+    display: none;
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 6%;
+    background: rgba(10,0,30,0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(190,130,255,0.2);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #dfbaff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    margin-left: 12px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 18px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,10vw,65px);
+    color: #e9d5ff;
+    text-shadow: 0 0 25px #a855f7;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d9c4ff;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.glow {
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #a855f7;
+    }
+    to {
+        text-shadow: 0 0 35px #d8b4fe;
+    }
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 7%;
+    text-align: center;
+    min-height: 55vh;
+}
+
+.section-title {
+    font-size: 30px;
+    color: #e9d5ff;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px #9333ea;
+}
+
+.card {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(192,132,252,0.3);
+    box-shadow: 0 0 25px rgba(147,51,234,0.15);
+    backdrop-filter: blur(12px);
+}
+
+.card p {
+    color: #e2d3ff;
+    line-height: 2;
+    font-size: 16px;
+}
+
+/* PHOTO */
+
+.photo-box {
+    max-width: 700px;
+    margin: auto;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 2px solid #a855f7;
+    box-shadow: 0 0 30px rgba(168,85,247,0.4);
+}
+
+.photo-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+}
+
+/* QUOTES */
+
+.quote {
+    margin: 25px auto;
+    padding: 25px;
+    max-width: 600px;
+    border-left: 3px solid #c084fc;
+    border-radius: 15px;
+    background: rgba(168,85,247,0.10);
+    color: #f0ddff;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* SONG */
+
+audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+/* LOVE BUTTONS */
+
+.love-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* MESSAGE */
+
+.message-box {
+    max-width: 500px;
+    margin: auto;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: #d8b4fe;
+    background: rgba(15,0,40,0.7);
+}
+
+/* TOUCH EFFECT */
+
+.effect {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    font-size: 28px;
+    animation: rise 2s ease-out forwards;
+}
+
+@keyframes rise {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(.7);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-140px) scale(1.6);
+    }
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 14px 4%;
+    }
+
+    nav a {
+        font-size: 10px;
+        margin-left: 6px;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="rain"></canvas>
+
+
+<!-- PASSWORD -->
+
+<div id="lockScreen">
+
+    <div class="lock-box">
+
+        <h1>My Bubu 💜</h1>
+
+        <p>Welcome to our little universe ✨</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Secret Password"
+        >
+
+        <button onclick="unlock()">
+            Enter Our World 💜
+        </button>
+
+        <p id="error"></p>
+
+    </div>
+
+</div>
+
+
+<!-- WEBSITE -->
+
+<div id="website">
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">My Bubu 💜</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#memories">Memories</a>
+        <a href="#quotes">Quotes</a>
+        <a href="#song">Song</a>
+        <a href="#contact">Message</a>
+    </div>
+
+</nav>
+
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+    <h1 class="glow">My Bubu 💜</h1>
+
+    <p>
+        Oru chinna ulagathula...<br>
+        Enakku romba special-aana oru ninaivu nee. ✨
+    </p>
+
+    <br>
+
+    <a href="#memories">
+        <button>Explore Our World ↓</button>
+    </a>
+
+</div>
+
+
+<!-- MEMORIES -->
+
+<section id="memories" class="reveal">
+
+    <h2 class="section-title">Our Memories 📸</h2>
+
+    <div class="card">
+
+        <p>
+            Indha photo oru photo mattum illa...<br>
+            En manasula irukkura oru azhagana nyabagam. 💜
+        </p>
+
+        <br>
+
+        <div class="photo-box">
+
+            <img
+                src="./1000067002.png"
+                alt="Our Memory"
+                onclick="makeEffect(event)"
+            >
+
+        </div>
+
+        <br>
+
+        <p>Touch the picture for a little surprise 💋</p>
+
+    </div>
+
+</section>
+
+
+<!-- QUOTES -->
+
+<section id="quotes" class="reveal">
+
+    <h2 class="section-title">Words From My Heart 💌</h2>
+
+    <div class="quote">
+        "Unna pathi yosikkatha neram irukkalam...<br>
+        Aana unna marakkura neram enakku illa." 💜
+    </div>
+
+    <div class="quote">
+        "Vaarthaigalala solla mudiyatha alavukku...<br>
+        En manasula unakku oru idam irukku." ✨
+    </div>
+
+    <div class="quote">
+        "Dhoorathula irundhalum...<br>
+        En ninaivugal eppovum un kooda dhaan." 🌙
+    </div>
+
+    <div class="quote">
+        "Oru sirippu podhum...<br>
+        En naal azhaga maaridum." 💗
+    </div>
+
+    <div class="quote">
+        "Enakku pidicha paadalgalai vida...<br>
+        Un ninaivugal dhaan adhigama ketkudhu." 🎵
+    </div>
+
+</section>
+
+
+<!-- LOVE -->
+
+<section class="reveal">
+
+    <h2 class="section-title">Little Feelings 💜</h2>
+
+    <div class="card">
+
+        <div class="love-buttons">
+
+            <button onclick="showLove('I Miss You 🥺💜')">
+                Miss You
+            </button>
+
+            <button onclick="showLove('Love You ❤️')">
+                Love You
+            </button>
+
+            <button onclick="showLove('Sending a Hug 🤗')">
+                Hug You
+            </button>
+
+            <button onclick="showLove('A Sweet Kiss 💋')">
+                Kiss You
+            </button>
+
+        </div>
+
+        <p id="loveText"></p>
+
+    </div>
+
+</section>
+
+
+<!-- SONG -->
+
+<section id="song" class="reveal">
+
+    <h2 class="section-title">Our Special Song 🎵</h2>
+
+    <div class="card">
+
+        <p>
+            Indha paadal ketta udane...<br>
+            Enakku nyabagam varradhu nee dhaan. 💜
+        </p>
+
+        <audio id="music" controls loop>
+
+            <source
+                src="./Chellame Magale (Mohan Kannan Version).mp3"
+                type="audio/mpeg"
+            >
+
+            Your browser does not support audio.
+
+        </audio>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="reveal">
+
+    <h2 class="section-title">Send A Message 💌</h2>
+
+    <div class="card message-box">
+
+        <p>
+            Un manasula irukkuradha inga type pannu. ✨
+        </p>
+
+        <textarea
+            id="message"
+            rows="5"
+            placeholder="Type your message..."
+        ></textarea>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter email address"
+        >
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter phone number with country code"
+        >
+
+        <button onclick="sendEmail()">
+            Send Email 📧
+        </button>
+
+        <button onclick="sendWhatsApp()">
+            WhatsApp 💚
+        </button>
+
+        <button onclick="sendSMS()">
+            Send SMS 💬
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>My Bubu 💜</h2>
+
+    <p>Oru azhagana ninaivu... endrum manadhil. ✨</p>
+
+    <br>
+
+    <p>Made with Love 💜</p>
+
+</footer>
+
+</div>
+
+
+<script>
+
+/* PASSWORD */
+
+function unlock() {
+
+    let pass = document.getElementById("password").value;
+
+    if(pass === "dudulovebubu") {
+
+        document.getElementById("lockScreen").style.display = "none";
+
+        document.getElementById("website").style.display = "block";
+
+        startRain();
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Wrong Password! Try Again 💜";
+
+    }
+
+}
+
+
+/* RAIN EFFECT */
+
+function startRain() {
+
+    const canvas = document.getElementById("rain");
+
+    const ctx = canvas.getContext("2d");
+
+    let drops = [];
+
+    function resize() {
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        drops = [];
+
+        for(let i = 0; i < 140; i++) {
+
+            drops.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                speed: 3 + Math.random() * 6,
+                length: 8 + Math.random() * 15
+            });
+
+        }
+
+    }
+
+    resize();
+
+    window.addEventListener("resize", resize);
+
+    function draw() {
+
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        ctx.strokeStyle = "rgba(190,150,255,0.45)";
+
+        ctx.lineWidth = 1;
+
+        for(let drop of drops) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(drop.x,drop.y);
+
+            ctx.lineTo(drop.x + 1,drop.y + drop.length);
+
+            ctx.stroke();
+
+            drop.y += drop.speed;
+
+            if(drop.y > canvas.height) {
+
+                drop.y = -20;
+                drop.x = Math.random() * canvas.width;
+
+            }
+
+        }
+
+        requestAnimationFrame(draw);
+
+    }
+
+    draw();
+
+}
+
+
+/* TOUCH KISS EFFECT */
+
+function makeEffect(event) {
+
+    createEffects(event.clientX,event.clientY);
+
+}
+
+document.addEventListener("pointerdown", function(event) {
+
+    if(
+        event.target.closest("button") ||
+        event.target.closest("input") ||
+        event.target.closest("textarea") ||
+        event.target.closest("a") ||
+        event.target.closest("audio")
+    ) return;
+
+    if(document.getElementById("website").style.display !== "none") {
+
+        createEffects(event.clientX,event.clientY);
+
+    }
+
+});
+
+
+function createEffects(x,y) {
+
+    const emojis = ["💋","💜","💕","❤️","✨","😘"];
+
+    for(let i = 0; i < 5; i++) {
+
+        let item = document.createElement("div");
+
+        item.className = "effect";
+
+        item.innerText =
+            emojis[Math.floor(Math.random()*emojis.length)];
+
+        item.style.left =
+            (x + Math.random()*50 - 25) + "px";
+
+        item.style.top =
+            (y + Math.random()*40 - 20) + "px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(),2000);
+
+    }
+
+}
+
+
+/* LOVE BUTTONS */
+
+function showLove(text) {
+
+    document.getElementById("loveText").innerText = text;
+
+    createEffects(
+        window.innerWidth/2,
+        window.innerHeight/2
+    );
+
+}
+
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+        }
+
+    });
+
+},{threshold:0.15});
+
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* GET MESSAGE */
+
+function getMessage() {
+
+    let message =
+        document.getElementById("message").value.trim();
+
+    if(!message) {
+
+        alert("Please type a message first 💜");
+
+        return null;
+
+    }
+
+    return message;
+
+}
+
+
+/* EMAIL */
+
+function sendEmail() {
+
+    let message = getMessage();
+
+    if(!message) return;
+
+    let email =
+        document.getElementById("email").value.trim();
+
+    if(!email) {
+
+        alert("Enter email address");
+
+        return;
+
+    }
+
+    let subject = encodeURIComponent("A Message For You 💜");
+
+    let body = encodeURIComponent(message);
+
+    window.location.href =
+        "mailto:" + email +
+        "?subject=" + subject +
+        "&body=" + body;
+
+}
+
+
+/* WHATSAPP */
+
+function sendWhatsApp() {
+
+    let message = getMessage();
+
+    if(!message) return;
+
+    let phone =
+        document.getElementById("phone").value.replace(/\D/g,"");
+
+    if(!phone) {
+
+        alert("Enter phone number with country code");
+
+        return;
+
+    }
+
+    window.open(
+        "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+
+}
+
+
+/* SMS */
+
+function sendSMS() {
+
+    let message = getMessage();
+
+    if(!message) return;
+
+    let phone =
+        document.getElementById("phone").value.trim();
+
+    if(!phone) {
+
+        alert("Enter phone number");
+
+        return;
+
+    }
+
+    window.location.href =
+        "sms:" + phone +
+        "?body=" + encodeURIComponent(message);
+
+}
+
+</script>
+
+</body>
+  </html>
